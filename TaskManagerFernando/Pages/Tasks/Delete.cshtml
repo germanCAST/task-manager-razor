@@ -1,0 +1,36 @@
+﻿@page
+@model TaskManagerFernando.Pages.Tasks.DeleteModel
+
+<div class="container mt-4" style="max-width: 500px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Delete Task</h2>
+        <a href="/Tasks" class="btn btn-secondary">← Back</a>
+    </div>
+
+    <div class="card border-danger">
+        <div class="card-body">
+            <h5 class="card-title text-danger">Are you sure?</h5>
+            <p class="card-text">You are about to delete the following task:</p>
+            <ul class="list-group list-group-flush mb-3">
+                <li class="list-group-item"><strong>Title:</strong> @Model.TaskItem.Title</li>
+                <li class="list-group-item"><strong>Description:</strong> @Model.TaskItem.Description</li>
+                <li class="list-group-item"><strong>Status:</strong> 
+                    @if (Model.TaskItem.IsCompleted)
+                    {
+                        <span class="badge bg-success">Done</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    }
+                </li>
+                <li class="list-group-item"><strong>Created:</strong> @Model.TaskItem.CreatedAt.ToString("yyyy-MM-dd")</li>
+            </ul>
+
+            <form method="post">
+                <input asp-for="TaskItem.Id" type="hidden" />
+                <button type="submit" class="btn btn-danger w-100">Yes, delete</button>
+            </form>
+        </div>
+    </div>
+</div>

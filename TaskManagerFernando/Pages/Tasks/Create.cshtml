@@ -1,0 +1,27 @@
+﻿@page
+@model TaskManagerFernando.Pages.Tasks.CreateModel
+
+<div class="container mt-4" style="max-width: 500px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>New Task</h2>
+        <a href="/Tasks" class="btn btn-secondary">← Back</a>
+    </div>
+
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input asp-for="Task.Title" class="form-control" placeholder="Enter title" />
+            <span asp-validation-for="Task.Title" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea asp-for="Task.Description" class="form-control" rows="3" placeholder="Enter description"></textarea>
+            <span asp-validation-for="Task.Description" class="text-danger small"></span>
+        </div>
+        <div class="mb-3 form-check">
+            <input asp-for="Task.IsCompleted" class="form-check-input" type="checkbox" />
+            <label class="form-check-label">Mark as completed</label>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Create Task</button>
+    </form>
+</div>
